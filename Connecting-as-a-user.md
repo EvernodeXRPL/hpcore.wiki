@@ -13,7 +13,7 @@ This is an example of a public user challenge issued by Hot Pocket.
 {
   "version": "0.1",              // Hot Pocket version
   "type": "public_challenge",    // Always 'public_challenge'
-  "challenge": "******"          // Challenge to verify and reply
+  "challenge": "******"          // Challenge which must be signed by user
 }
 ```
 
