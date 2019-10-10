@@ -31,3 +31,16 @@ Hot Pocket is a consensus engine which can host a smart contract developed by yo
    }
    ```
 
+### Regenerating Hot Pocket contract signing keys
+Hot Pocket uses signing keys to perform security checks on incoming peer messages. Hot Pocket automatically generates a signing key pair when you create new contract directory. However, you can regenerate a new pair if you wish to.
+
+`hpcore rekey ~/mycontract`
+
+**WARNING:** _If you regenerate signing keys, you will have to distribute the new public key of this contract node to other peers._
+
+### Running your contract
+Finally, once you have configured everything about your contract you can run it via Hot Pocket so your contract can participate in consensus with other peers.
+
+`hpcore run ~/mycontract`
+
+This will start hosting your contract. At this point, users of your contract can connect to the node and interact with your contract.
