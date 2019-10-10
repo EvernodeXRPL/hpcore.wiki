@@ -1,0 +1,33 @@
+This guide assumes you have already setup and compiled Hot Pocket as mentioned [here](https://github.com/HotPocketDev/core#steps-to-setup-hot-pocket). Following commands assume your shell is on the directory where Hot Pocket compiled binary lies.
+
+### Display Hot Pocket version
+`hpcore version`
+
+### Creating a contract directory
+Hot Pocket is a consensus engine which can host a smart contract developed by you. You can develop your smart contract using any language. When Hot Pocket executes your contract, it saves the consensus ledger and other execution data of your contract in a special folder nominated by you. You can create this directory with the required structure using Hot Pocket.
+
+1. `hpcore new ~/mycontract`
+
+   This will create a new 'mycontract' directory containing the required folder structure in your home directory. If you have an existing directory with the same name, Hot Pocket will complain.
+
+1. Open up the file `~/mycontract/cfg/hp.cfg` in a text editor. This is the Hot Pocket contract configuration.
+
+   ```
+   {
+    "version": "0.1",       // Hot Pocket version used to create this config file.
+    "pubkeyb64": "*******", // Generated base64 public key of the contract.
+    "seckeyb64": "*******", // Generated base64 secret key of the contract.
+    "keytype": "ed25519",   // Algorithm used for generating the keys.
+    "binary": "",           // Absolute path to the contract binary.
+    "binargs": "",          // Arguments to pass to the contract binary.
+    "listenip": "0.0.0.0",  // NIC IP addresses to listen to incoming connections.
+    "peers": [],            // List of "ip:port" hosts which hosts replicas of your contract.
+    "unl": [],              // Public keys of trusted hosts which hosts replicas of your contract.
+    "peerport": 22860,      // Port for other peers hosting your contract to connect to.
+    "roundtime": 1000,      // Consensus proposal round time.
+    "pubport": 8080,        // Port for your contract users to connect to.
+    "pubmaxsize": 65536,    // Maximum user message size.
+    "pubmaxcpm": 100        // Maximum user message rate.
+   }
+   ```
+
