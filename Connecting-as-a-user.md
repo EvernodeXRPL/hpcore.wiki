@@ -1,5 +1,7 @@
 Hot Pocket is a smart contract hosting platform. As a user of such smart contracts you can interact with them via Hot Pocket. Hot Pocket uses web sockets for user connections so you can use any language which supports web sockets to create a client application which can connect to Hot Pocket on behalf of a user.
 
+[Example Hot Pocket client (NodeJs)](https://github.com/HotPocketDev/core/tree/master/examples/hpclient)
+
 ### Connecting to Hot Pocket
 In order to initiate a web socket connection to Hot Pocket, you need to find out the host IP address and the port of the Hot Pocket node you wish to connect to (eg. ws://localhost:8080). On the Hot Pocket side, the listening port for user connections is specified on `pubport` configuration. To connect with Hot Pocket, all your client application needs to do is establish a web socket connection to the correct host and port.
 
