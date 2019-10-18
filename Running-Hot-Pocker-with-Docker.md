@@ -9,9 +9,9 @@ These instructions are for development purposes only.
 
 4. To provide persistent storage, you can mount a Docker volume. Like the following:
 
-`docker run --rm -t -i --mount source=~/contracts,target=/contracts hpcore new /contracts/mycontract`
+   `docker run --rm -t -i --mount source=~/contracts,target=/contracts hpcore new /contracts/mycontract`
 
-The above will mount the `~/contracts` directory in your host machine as `/contracts` in your Docker container filesystem.
+   The above will mount the `~/contracts` directory in your host machine as `/contracts` in your Docker container filesystem.
 
 5. After running step [4] command, update the `~/contracts/mycontract/cfg/hp.cfg` file with correct values for your contract.
 
