@@ -1,10 +1,12 @@
-Hot Pocket can be run in a Docker container. This section assumes you have Docker installed in your dev system. For Ubuntu systems, follow the instructions: [this](https://docs.docker.com/install/linux/docker-ce/ubuntu/) and [this](https://docs.docker.com/install/linux/linux-postinstall/).
+Hot Pocket can be run in a Docker container. This section assumes you have Docker installed in your dev system. For Ubuntu systems, follow the instructions [installation](https://docs.docker.com/install/linux/docker-ce/ubuntu/) and [sudo fix](https://docs.docker.com/install/linux/linux-postinstall/).
 These instructions are for development purposes only.
 
 1. In the Hot Pocket repo directory, run `make docker`. This will build hpcore and create a docker image named `hpcore:latest`.
 2. For a simple test, run `docker run --rm -t -i hpcore version`
 
 **For convenient testing, you can use the provided scripts to create and run a Hot Pocket cluster.**
+
+_To run the scripts, you need to have [sudo fix](https://docs.docker.com/install/linux/linux-postinstall/) applied._
 
 1. Make sure you have run `make docker` already.
 2. Run `./cluster-create.sh 4` This will create a Hot Pocket cluster with 4 nodes hosting the sample echo contract.
