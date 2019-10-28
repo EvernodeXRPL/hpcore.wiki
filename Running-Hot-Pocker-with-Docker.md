@@ -7,7 +7,7 @@ These instructions are for development purposes only.
 **For convenient testing, you can use the provided scripts to create and run a Hot Pocket cluster.**
 
 1. Make sure you have run `make docker` already.
-2. Run `./create-custer 4` This will create a Hot Pocket cluster with 4 nodes hosting the sample echo contract.
+2. Run `./cluster-create 4` This will create a Hot Pocket cluster with 4 nodes hosting the sample echo contract.
 3. To run each node in the cluster, run `./cluster-start N` where N is the node number you want to start. For example, `./cluster-start 1` will start the Node 1 of your cluster.
 4. Press ctrl+C if you want to terminate the node while it's running.
 
