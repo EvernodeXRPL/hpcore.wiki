@@ -1,18 +1,26 @@
 Hot Pocket can be run in a Docker container. This section assumes you have Docker installed in your dev system. For Ubuntu systems, follow the instructions: [this](https://docs.docker.com/install/linux/docker-ce/ubuntu/) and [this](https://docs.docker.com/install/linux/linux-postinstall/).
 These instructions are for development purposes only.
 
-1. In the Hot Pocket repo directory, run `make release`. This will create a docker image named `hpcore:latest`.
-
+1. In the Hot Pocket repo directory, run `make docker`. This will build hpcore and create a docker image named `hpcore:latest`.
 2. For a simple test, run `docker run --rm -t -i hpcore version`
 
-3. You can create an empty contract directory by running `docker run --rm -t -i hpcore new /mycontract`. However since Docker containers do not persist files, any contracts you create/modify will be lost when the container goes away.
+**For convenient testing, you can use the provided scripts to create and run a Hot Pocket cluster.**
 
-4. To provide persistent storage, you can mount a Docker volume. Like the following:
+1. Make sure you have run `make docker` already.
+2. Run `./create-custer 4` This will create a Hot Pocket cluster with 4 nodes hosting the sample echo contract.
+3. To run each node in the cluster, run `./cluster-start N` where N is the node number you want to start. For example, `./cluster-start 1` will start the Node 1 of your cluster.
+4. Press ctrl+C if you want to terminate the node while it's running.
+
+**Running hpcore docker container with a custom contract directory:**
+
+1. You can create an empty contract directory by running `docker run --rm -t -i hpcore new /mycontract`. However since Docker containers do not persist files, any contracts you create/modify will be lost when the container stops.
+
+2. To provide persistent storage, you can mount a Docker volume. Like the following:
 
    `docker run --rm -t -i --mount source=~/contracts,target=/contracts hpcore new /contracts/mycontract`
 
    The above will mount the `~/contracts` directory in your host machine as `/contracts` in your Docker container filesystem.
 
-5. After running step [4] command, update the `~/contracts/mycontract/cfg/hp.cfg` file with correct values for your contract.
+3. After running step [4] command, update the `~/contracts/mycontract/cfg/hp.cfg` file with correct values for your contract.
 
-6. Run `docker run --rm -t -i --mount source=~/contracts,target=/contracts hpcore run /contracts/mycontract`
+4. Run `docker run --rm -t -i --mount source=~/contracts,target=/contracts hpcore run /contracts/mycontract`
