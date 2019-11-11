@@ -54,9 +54,10 @@ Format of the stringified json input container message which should reside in th
 ```
 * `nonce` : Can be used to specify the order of which Hot Pocket should process your inputs.
 * `input` : This is the actual input that must be passed on to the smart contract.
-* `max_ledger_seqno : Hot Pocket will discard the message if it couldn't process the input before it reached max_ledger_seqno. You can retrieve the current ledger sequence no. using the `stat` message mentioned below.
+* `max_ledger_seqno` : Hot Pocket will discard the message if it couldn't process the input before it reached max_ledger_seqno. You can retrieve the current ledger sequence no. using the `stat` message mentioned below.
 
 **Contract output container**
+
 Contract output is returned in the following message format.
 ```
 {
@@ -64,5 +65,23 @@ Contract output is returned in the following message format.
    "lcl": "<last closed ledger id>",
    "lcl_seqno": <integer>, (Sequence no. of the lcl)
    "content": "<hex encoded contract output>"
+}
+```
+
+### Hot Pocket Status
+
+**Status request**
+```
+{
+   "type": "stat"
+}
+```
+
+**Status response**
+```
+{
+   "type": "stat_resp",
+   "lcl": "<last closed ledger id>",
+   "lcl_seqno": <integer>, (Sequence no. of the lcl)
 }
 ```
