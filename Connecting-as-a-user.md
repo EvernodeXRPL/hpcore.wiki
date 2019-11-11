@@ -3,7 +3,7 @@ Hot Pocket is a smart contract hosting platform. As a user of such smart contrac
 [Example Hot Pocket client (NodeJs)](https://github.com/HotPocketDev/core/tree/master/examples/hpclient)
 
 ### Connecting to Hot Pocket
-In order to initiate a web socket connection to Hot Pocket, you need to find out the host IP address and the port of the Hot Pocket node you wish to connect to (eg. ws://localhost:8080). On the Hot Pocket side, the listening port for user connections is specified on `pubport` configuration. To connect with Hot Pocket, all your client application needs to do is establish a web socket connection to the correct host and port.
+In order to initiate a web socket connection to Hot Pocket, you need to find out the host IP address and the port of the Hot Pocket node you wish to connect to (eg. wss://localhost:8080). On the Hot Pocket side, the listening port for user connections is specified on `pubport` configuration. To connect with Hot Pocket, all your client application needs to do is establish a TLS web socket connection to the correct host and port.
 
 ### Public user challenge
 Upon initiating a user connection, Hot Pocket will issue your client a JSON challenge message which you need to sign and reply with JSON message format. The client application need to generate a signing key pair and use this for Hot Pocket challenge signing.
@@ -54,7 +54,7 @@ Format of the stringified json input container message which should reside in th
 ```
 * `nonce` : Can be used to specify the order of which Hot Pocket should process your inputs.
 * `input` : This is the actual input that must be passed on to the smart contract.
-* `max_ledger_seqno` : Hot Pocket will discard the message if it couldn't process the input before it reached max_ledger_seqno. You can retrieve the current ledger sequence no. using the `stat` message mentioned below.
+* `max_ledger_seqno` : Hot Pocket will discard the message if it couldn't process the input before it reached max_ledger_seqno. You can retrieve the current ledger sequence no. using the [[stat]](https://github.com/HotPocketDev/core/wiki/Connecting-as-a-user#hot-pocket-status) message mentioned below.
 
 **Contract output container**
 
