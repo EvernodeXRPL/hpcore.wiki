@@ -13,6 +13,8 @@ By default Appbill is not enabled. You can enable it by changing the `appbill` c
     ...
    }
    ```
+**Note:** When hpcore is compiled, `appbill` binary is also placed inside hpcore build directory. The appbill binary needs to be placed in the contract `bin` directory for appbill to work.
+
 **Contract developers can provide their own app bill implementation by adhering to a predefined appbill execution modes within their contract. That specification will be published in the future.**
 
 #### Loading currency
