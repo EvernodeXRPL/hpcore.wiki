@@ -13,6 +13,7 @@ By default Appbill is not enabled. You can enable it by changing the `appbill` c
     ...
    }
    ```
+**Contract developers can provide their own app bill implementation by adhering to a predefined appbill execution modes within their contract. That specification will be published in the future.**
 
 #### Loading currency
 User accounts can be credited with currency with the following:
