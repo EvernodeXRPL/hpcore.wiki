@@ -15,19 +15,35 @@ Hot Pocket is a consensus engine which can host a smart contract developed by yo
    ```
    {
     "version": "0.1",       // Hot Pocket version used to create this config file.
+    "mode": "proposing",    // Whether to run hot pocket in "proposing" mode or "observing" mode.
     "pubkeyb64": "*******", // Generated base64 public key of the contract.
     "seckeyb64": "*******", // Generated base64 secret key of the contract.
     "keytype": "ed25519",   // Algorithm used for generating the keys.
     "binary": "",           // Absolute path to the contract binary.
     "binargs": "",          // Arguments to pass to the contract binary.
+    "appbill": "appbill",   // The built-in user input biller. Leave blank to disable user input billing.
+    "appbillargs": "",      // Custom args to pass to appbill.
     "listenip": "0.0.0.0",  // NIC IP addresses to listen to incoming connections.
     "peers": [],            // List of "ip:port" hosts which hosts replicas of your contract.
     "unl": [],              // Public keys of trusted hosts which hosts replicas of your contract.
     "peerport": 22860,      // Port for other peers hosting your contract to connect to.
-    "roundtime": 1000,      // Consensus proposal round time.
     "pubport": 8080,        // Port for your contract users to connect to.
-    "pubmaxsize": 65536,    // Maximum user message size.
-    "pubmaxcpm": 100        // Maximum user message rate.
+    "roundtime": 1000,      // Consensus proposal round time.
+    "pubmaxsize": 0,        // Maximum user message size. 0 for unlimited.
+    "pubmaxcpm": 100,       // Maximum user messages per minute. 0 for unlimited.
+    "pubmaxbadmpm": 0,      // Maximum malformed/invalid user messages per minute. 0 for unlimited.
+    "pubmaxcons": 0,        // Maximum user connections allowed. 0 for unlimited.
+    "peermaxsize": 0,       // Maximum peer message size. 0 for unlimited.
+    "peermaxcpm": 0,        // Maximum peer messages per minute. 0 for unlimited.
+    "peermaxdupmpm": 0,     // Maximum duplicate peer messages per minute. 0 for unlimited.
+    "peermaxbadmpm": 0,     // Maximum malformed/invalid peer messages per minute. 0 for unlimited.
+    "peermaxbadsigpm": 0,   // Maximum peer messages with invalid signature per minute. 0 for unlimited.
+    "peermaxcons": 0,       // Maximum peer connections allowed. 0 for unlimited.
+    "loglevel": "info",     // Logging level (debug | info | warn | error)
+    "loggers": [            // Active loggers. (console | file) Log files are created in contractdir/log/
+      "console",
+      "file"
+    ]
    }
    ```
 
