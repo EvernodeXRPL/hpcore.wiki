@@ -36,7 +36,7 @@ If the challenge response is valid and the signature is verified, Hot Pocket wil
 ### Contract input/output
 Any input that must be passed onto the contract must be signed by the user's private key and enclosed in a predefined container format which is depicted below:
 
-**Contract input container**
+#### Contract input container ####
 ```
 {
    "type": "contract_input",
@@ -56,7 +56,24 @@ Format of the stringified json input container message which should reside in th
 * `input` : This is the actual input that must be passed on to the smart contract.
 * `max_ledger_seqno` : Hot Pocket will discard the message if it couldn't process the input before it reached max_ledger_seqno. You can retrieve the current ledger sequence no. using the [[stat]](https://github.com/HotPocketDev/core/wiki/Connecting-as-a-user#hot-pocket-status) message mentioned below.
 
-**Contract output container**
+##### Input request result ####
+Hot Pocket will respond every input with a result message that indicate whether the input was accepted or rejected for processing. Format of the request result is as follows:
+```
+{
+   "type": "request_status_result",
+   "status": "<accepted|rejected>",
+   "reason": "<reason code>",
+   "origin": {
+       "type": "contract_input",
+       "sig": "<original message signature in hex>"
+   }
+}
+```
+- Status:`accepted` - The contract input was accepted for eventual submission to consensus processing.
+- Status:`rejected` - The contract input was rejected due to the reason mentioned in `reason` field.
+- Possible values in `reason` field - `bad_msg_format`, `invalid_msg_type`, `dup_msg`, `bad_sig`, `appbill_balance_exceeded`, `max_ledger_expired`
+
+#### Contract output container ####
 
 Contract output is returned in the following message format.
 ```
