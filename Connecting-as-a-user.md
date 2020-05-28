@@ -27,9 +27,11 @@ When the client receives the challenge, it needs to respond by signing the chall
    "type": "challenge_resp",
    "challenge": "<original hex encoded challenge>",
    "sig": "<hex encoded signature of the challenge>",
-   "pubkey": "<hex encoded public key of the user>"
+   "pubkey": "<hex encoded public key of the user>" (prefixed with 'ed')
 }
 ```
+
+**Note: Hex encoded public key must have "ed" appended as the prefix.**
 
 If the challenge response is valid and the signature is verified, Hot Pocket will switch the user connection into binary mode bridging a I/O channel between the user client application and the smart contract. If for some reason the challenge response is invalid, Hot Pocket will immediately drop the web socket connection.
 
